@@ -8,7 +8,7 @@ Executes exact numerical verifications with zero added free parameters (k_added 
      - Proves homogeneous FLRW COV-DIR+QUMOND shifts only G_cosmo = G_N / (1 + 1.5 c_2^reg).
      - Evaluates exact Klein-Gordon + Liddle-Leach pivot + Stewart-Lyth NLO Mukhanov-Sasaki
        observables for M_inf = (alpha_OCSR / 2pi) * M_R = 3.19592e13 GeV at k_* = 0.05 Mpc^-1:
-         N_* = 51.41, A_s = 2.101e-9 (+0.04 sigma), n_s = 0.9620 (-0.69 sigma), r = 0.00426.
+         N_* = 51.41, A_s = 2.101e-9 (+0.04 sigma), n_s = 0.9625 (-0.57 sigma), r = 0.00404.
   2. Multi-Sector CP & CPT Architecture (K_4 Chiral Orientation, Strong CP = 0, PMNS, Seesaw):
      - Verifies exact 3x3 flavor generator G_nu = -3S + 8A Jarlskog invariant & unitarity,
        tree-level Strong CP theta_QCD = 0 from idempotent S_4 projectors, and exact C/P/T/CPT
@@ -155,8 +155,17 @@ def run_section_1_uv_inflation_and_nogo() -> Dict[str, Any]:
     a_s_nlo = (h_star ** 2) / (8.0 * (math.pi ** 2) * (M_PL_RED ** 2) * eps1) * (
         (1.0 - (c_sl + 1.0) * eps1 - 0.5 * c_sl * eps2) ** 2
     )
-    n_s_nlo = 1.0 - 2.0 * eps1 - eps2 - 2.0 * (eps1 ** 2) - (2.0 * c_sl + 3.0) * eps1 * eps2
-    r_nlo = 16.0 * eps1 * (1.0 - c_sl * eps2)
+    # 2026-11-29 audit (N5): complete second-order Hubble-flow expressions (Stewart & Lyth 1993;
+    # Leach, Liddle, Martin & Schwarz 2002, Eq. 18): n_s carries -C*eps2*eps3 and r = 16*eps1*(1 + C*eps2),
+    # with eps3 = d ln(eps2)/dN from the exact background equation (matches Paper 32, Gate 1B).
+    d2lnv_f = (dlnv_dx(xs_f + 1.0e-5) - dlnv_dx(xs_f - 1.0e-5)) / 2.0e-5
+    xppps_f = (xps_f * xpps_f) * (xps_f + dlnv_dx(xs_f)) - (3.0 - eps1) * (xpps_f + d2lnv_f * xps_f)
+    eps3 = 2.0 * (xppps_f / xps_f - (xpps_f / xps_f) ** 2) / eps2
+    n_s_nlo = (
+        1.0 - 2.0 * eps1 - eps2 - 2.0 * (eps1 ** 2) - (2.0 * c_sl + 3.0) * eps1 * eps2
+        - c_sl * eps2 * eps3
+    )
+    r_nlo = 16.0 * eps1 * (1.0 + c_sl * eps2)
 
     def ns_at(nv: float) -> float:
         xv, xpv = sol.sol(n_tot - nv)
