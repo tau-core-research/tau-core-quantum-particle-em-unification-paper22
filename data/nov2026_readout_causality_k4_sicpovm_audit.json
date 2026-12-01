@@ -1,0 +1,155 @@
+{
+  "audit_id": "nov2026_readout_causality_k4_sicpovm_audit",
+  "gate_protocol": "4-Gate Stage-A Round-2 (Benchmarks + SymPy + Invariances + Converse)",
+  "runtime_seconds": 6.627,
+  "NATURE_LEVEL_CLOSURE": false,
+  "pillar1_k4_sicpovm_2611_33559": {
+    "status": "PROVEN (under qubit dimension bound d=2)",
+    "dimension_assumption": "Qubit (d=2); Naimark dilation allows projective simulation in d>2.",
+    "benchmark_reference": "Rout, Horodecki, Bhattacharya, arXiv:2611.33559 (Nov 2026)",
+    "frobenius_counterexample_projective_split": {
+      "frobenius_sq_C_tilde": 1.0,
+      "s2_C_tilde": 1.6707309130854722e-16,
+      "s3_C_tilde": 3.6887902018030505e-17,
+      "lesson": "Frobenius norm ||C_tilde||_F^2 is NOT a valid witness (split-Z gives 1.0 > 1/3); rank-sensitive s_2 / s_3 witnesses are required."
+    },
+    "trine_exact": {
+      "eta_proj_max": 0.8660254037844386,
+      "p_crit_white_noise": 0.25,
+      "s2_pure": 0.49999999999999994,
+      "s2_crit_bound": 0.3749999999999999,
+      "converse_opt_max_lambda2_proj": 0.374813,
+      "proj_sim_matches_p_crit_exact": true
+    },
+    "k4_tetrahedral_sicpovm_exact": {
+      "eta_proj_max": 0.816496580927726,
+      "p_crit_white_noise": 0.3333333333333333,
+      "s3_pure": 0.33333333333333326,
+      "s3_crit_bound": 0.22222222222222218,
+      "converse_opt_max_lambda3_proj": 0.221571,
+      "proj_sim_matches_p_crit_exact": true,
+      "k4_edges_used_in_proj_sim": 6,
+      "s4_and_su2_invariance_verified": true
+    },
+    "tau_core_bridge": "Under the qubit dimension bound (d=2), Paper 22 K4 tetrahedral SIC-POVM + Paper 17 shared-parent covariance readout saturates the arXiv:2611.33559 input-free non-projective threshold (p_crit = 1/3 = 33.33% white noise, s_3(C_tilde) > 2/9)."
+  },
+  "pillar2_d4_causality_2611_27650": {
+    "status": "PROVEN (alpha > 4 macroscopic free-hopping stability) / PROVEN NO-GO (3 < alpha < 4)",
+    "benchmark_reference": "Li & Lemm, arXiv:2611.27650 (Nov 2026) + Tau Core Paper 33",
+    "d4_24cell_lorentz_split": {
+      "future_null": 6,
+      "past_null": 6,
+      "spacelike_fcc_neighbors": 12,
+      "timelike": 0
+    },
+    "d1_free_fermion_benchmark": {
+      "teq_exponent_alpha_1p5": 0.4989,
+      "cone_exponent_alpha_1p5": 2.0045,
+      "vmax_growth_L64_to_512_alpha_1p5": 2.8388,
+      "vmax_growth_L64_to_512_alpha_2p5": 0.9942,
+      "vmax_growth_L64_to_512_alpha_20": 1.0,
+      "unitary_fft_max_imbalance_residual_at_teq": 2.5968810435372802e-15
+    },
+    "d3_fcc_d4_spatial_slice_bound": {
+      "critical_exponent_alpha_c_macroscopic": 4,
+      "microscopic_interacting_LR_bound_D3": 7,
+      "vg_max_alpha_3p5_R6_R10_R14": [
+        22.1128,
+        29.9294,
+        35.9105
+      ],
+      "growth_ratio_R6_to_R14_alpha_3p5": 1.624,
+      "vg_max_alpha_4p5_R6_R10_R14": [
+        12.1815,
+        11.9516,
+        11.7334
+      ],
+      "growth_ratio_R6_to_R14_alpha_4p5": 0.9632,
+      "vg_max_nn_limit_normalized": 8.0003,
+      "analytic_integral_alpha_3p5": "oo (divergent)",
+      "analytic_integral_alpha_4p5": "2 (convergent)"
+    },
+    "tau_core_bridge": "Non-alternating long-range r^{-alpha} free-hopping couplings on the Paper 33 D4 (24-cell) spatial slice (D=3) preserve a linear macroscopic light cone d_cone(t) ~ t iff alpha > 4; 3 < alpha < 4 yields super-ballistic leakage d_cone(t) ~ t^{1/(alpha-3)}. (General interacting microscopic Lieb-Robinson linearity in D=3 is stricter: alpha > 2D+1 = 7.)"
+  },
+  "pillar3_gu_doukas_2611_33888_32578": {
+    "status": "PROVEN NO-GO (isolated K4) + PROVEN (unaltered H_K4+H_B+H_int dephasing & Doukas K4 reconstruction)",
+    "benchmark_references": [
+      "Jie Gu, arXiv:2611.33888 (Nov 2026)",
+      "Jason Doukas, arXiv:2611.32578 (Nov 2026)"
+    ],
+    "gu_isolated_k4_nogo": {
+      "T20": {
+        "dim": 16,
+        "T": 20.0,
+        "spectral_bandwidth": 10.8,
+        "n_quad_points_half": 400,
+        "q_P": 0.4999999999999999,
+        "v_P": 0.25,
+        "M_P_T": 0.046875000000000014,
+        "h_P_T": 0.06304842016889947,
+        "lower_bound_a0_M": 0.022953269645555125,
+        "upper_bound_gu": 1.0094678858696435,
+        "bound_satisfied": true,
+        "three_time_norm_interference": 0.24025021518784986
+      },
+      "T100": {
+        "dim": 16,
+        "T": 100.0,
+        "spectral_bandwidth": 10.8,
+        "n_quad_points_half": 1376,
+        "q_P": 0.4999999999999999,
+        "v_P": 0.25,
+        "M_P_T": 0.046875000000000014,
+        "h_P_T": 0.06606076092816301,
+        "lower_bound_a0_M": 0.022953269645555125,
+        "upper_bound_gu": 1.0094678858696435,
+        "bound_satisfied": true,
+        "three_time_norm_interference": 0.47741105302084064
+      },
+      "verdict": "PROVEN NO-GO: isolated 4-site K4 retains exact rational plateau M_P(100) = 3/64 = 0.046875 and h_P(100) > 0.04 due to S4 degeneracies."
+    },
+    "gu_k4_coupled_chaotic_bath_apples_to_apples": {
+      "structure": "H = H_K4 kron I_B + I_K4 kron H_B + H_int (H_K4 unaltered on sites 0..3)",
+      "L_total": 8,
+      "T20": {
+        "dim": 256,
+        "T": 20.0,
+        "spectral_bandwidth": 24.0253,
+        "n_quad_points_half": 612,
+        "q_P": 0.49999999999999994,
+        "v_P": 0.24999999999999997,
+        "M_P_T": 0.003786815104261071,
+        "h_P_T": 0.012950552564156007,
+        "lower_bound_a0_M": 0.001854288814633926,
+        "upper_bound_gu": 0.2869187415397878,
+        "bound_satisfied": true,
+        "three_time_norm_interference": 0.015120700001787555
+      },
+      "T100": {
+        "dim": 256,
+        "T": 100.0,
+        "spectral_bandwidth": 24.0253,
+        "n_quad_points_half": 3059,
+        "q_P": 0.49999999999999994,
+        "v_P": 0.24999999999999997,
+        "M_P_T": 0.0011131821039253587,
+        "h_P_T": 0.004925605616611278,
+        "lower_bound_a0_M": 0.0005450916052481092,
+        "upper_bound_gu": 0.15556252181062755,
+        "bound_satisfied": true,
+        "three_time_norm_interference": 0.03406772394360201
+      },
+      "M_P_suppression_factor_vs_isolated_k4": 42.11,
+      "h_P_suppression_factor_vs_isolated_k4": 13.41
+    },
+    "doukas_k4_active_continuation_vs_record": {
+      "z_basis_phase_blind_diff": 0.0,
+      "k4_continuation_phase_sensitivity_L2": 0.22907,
+      "k4_dual_frame_reconstruction_error_fro": 5.564975606931872e-16,
+      "k4_luders_record_bloch_contraction_exact": 0.3333333333333333,
+      "purity_before_record": 0.7845,
+      "purity_after_record": 0.531611
+    },
+    "tau_core_bridge": "TD-II (BodyPacket -> SharedReadoutPacket -> ExperimentContract) separates active K4 continuation (exact phase reconstruction) from physical record formation (exact 1/3 Bloch contraction), while Gu's spectral bound proves on an unaltered H_K4 core that history decoherence requires coupling K4 to a chaotic bath rather than an isolated 4-site cell."
+  }
+}
