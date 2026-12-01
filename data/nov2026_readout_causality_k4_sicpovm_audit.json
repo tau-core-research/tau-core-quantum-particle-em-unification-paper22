@@ -1,7 +1,7 @@
 {
   "audit_id": "nov2026_readout_causality_k4_sicpovm_audit",
   "gate_protocol": "4-Gate Stage-A Round-2 (Benchmarks + SymPy + Invariances + Converse)",
-  "runtime_seconds": 6.627,
+  "runtime_seconds": 7.537,
   "NATURE_LEVEL_CLOSURE": false,
   "pillar1_k4_sicpovm_2611_33559": {
     "status": "PROVEN (under qubit dimension bound d=2)",
@@ -34,7 +34,7 @@
     "tau_core_bridge": "Under the qubit dimension bound (d=2), Paper 22 K4 tetrahedral SIC-POVM + Paper 17 shared-parent covariance readout saturates the arXiv:2611.33559 input-free non-projective threshold (p_crit = 1/3 = 33.33% white noise, s_3(C_tilde) > 2/9)."
   },
   "pillar2_d4_causality_2611_27650": {
-    "status": "PROVEN (alpha > 4 macroscopic free-hopping stability) / PROVEN NO-GO (3 < alpha < 4)",
+    "status": "PROVEN (alpha > 4 macroscopic free-hopping stability; alpha = 4 marginal) / PROVEN NO-GO (3 < alpha < 4)",
     "benchmark_reference": "Li & Lemm, arXiv:2611.27650 (Nov 2026) + Tau Core Paper 33",
     "d4_24cell_lorentz_split": {
       "future_null": 6,
@@ -69,7 +69,7 @@
       "analytic_integral_alpha_3p5": "oo (divergent)",
       "analytic_integral_alpha_4p5": "2 (convergent)"
     },
-    "tau_core_bridge": "Non-alternating long-range r^{-alpha} free-hopping couplings on the Paper 33 D4 (24-cell) spatial slice (D=3) preserve a linear macroscopic light cone d_cone(t) ~ t iff alpha > 4; 3 < alpha < 4 yields super-ballistic leakage d_cone(t) ~ t^{1/(alpha-3)}. (General interacting microscopic Lieb-Robinson linearity in D=3 is stricter: alpha > 2D+1 = 7.)"
+    "tau_core_bridge": "Non-alternating long-range r^{-alpha} free-hopping couplings on the Paper 33 D4 (24-cell) spatial slice (D=3) have convergent first moment and strict linear macroscopic light cone d_cone(t) ~ t for all alpha > 4 (with alpha = 4 marginal), whereas 3 < alpha < 4 yields divergent group velocity and super-ballistic leakage d_cone(t) ~ t^{1/(alpha-3)}. (General interacting microscopic Lieb-Robinson linearity in D=3 is stricter: alpha > 2D+1 = 7.)"
   },
   "pillar3_gu_doukas_2611_33888_32578": {
     "status": "PROVEN NO-GO (isolated K4) + PROVEN (unaltered H_K4+H_B+H_int dephasing & Doukas K4 reconstruction)",

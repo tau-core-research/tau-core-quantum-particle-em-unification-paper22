@@ -34,9 +34,9 @@ Pillar 2 (Long-Range Macroscopic Causality Bound on the Paper 33 D4 Lattice):
            t_zero(L) = (pi/2) t_eq(L) across L in {64, 128, 256, 512}.
   - Proves on the 3D FCC spatial slice of the Paper 33 D4 lattice (D = 3, normalized
     by r_NN = sqrt(2)) with scaled k_min = pi / R_max that non-alternating r^{-alpha}
-    free-hopping couplings preserve a bounded group velocity and linear macroscopic
-    light cone iff alpha > D + 1 = 4 (PROVEN NO-GO for 3 < alpha < 4; note that
-    general interacting microscopic Lieb-Robinson linearity in D=3 is stricter: alpha > 7).
+    free-hopping couplings have convergent first moments and preserve a strict linear
+    macroscopic light cone for all alpha > D + 1 = 4 (PROVEN NO-GO for 3 < alpha < 4,
+    with alpha = 4 marginal; general interacting microscopic LR linearity in D=3: alpha > 7).
 
 Pillar 3 (Local Spectral Dephasing & Active Continuation vs. Record Formation):
   - External benchmarks:
@@ -146,10 +146,14 @@ def optimize_projective_simulable_min_eig(n_outcomes: int, dim_rank: int, n_rest
       E_a = sum_{e=(a,b)} w_e * (1/2) (I + sgn * u_e . sigma)
     Maximizes the dim_rank-th largest eigenvalue lambda_{dim_rank}(M) of the
     normalized Bloch Gram matrix M = sum_a (r_a r_a^T) / alpha_a, where
-    E_a = alpha_a I + r_a . sigma.
-    Since s_k(C_tilde) = s_k(A T B^T) <= sqrt(lambda_k(M_A) lambda_k(M_B)) <= max lambda_k(M)
-    for any two-qubit state (||T||_op <= 1), this provides a direct converse
-    verification of s_2 <= 3/8 (Trine, n=3, dim_rank=2) and s_3 <= 2/9 (K4, n=4, dim_rank=3).
+    E_a = alpha_a I + r_a . sigma (including optional deterministic weights d_a >= 0,
+    which only increase alpha_a and shrink M in Loewner order).
+    On locally maximally mixed / Bell-diagonal states (r = s = 0), C_tilde = A T B^T
+    satisfies s_k(C_tilde) <= sqrt(lambda_k(M_A) lambda_k(M_B)) <= max lambda_k(M).
+    By the exact O(n) orthogonal-completion theorem, lambda_{n-1}(M) <= n / (2 (n-1)^2),
+    giving exact tight bounds 3/8 (n=3) and 2/9 (n=4). We also verify below that
+    general non-maximally-mixed two-qubit states rho_AB (r, s != 0) never exceed
+    s_2 <= 3/8 or s_3 <= 2/9 under arbitrary projective-simulable qubit POVMs.
     """
     edges = [(i, j) for i in range(n_outcomes) for j in range(i + 1, n_outcomes)]
     n_edges = len(edges)
@@ -588,7 +592,7 @@ def run_pillar2_d4_causality_audit() -> Dict:
     assert sp.integrate(r_sym ** (3 - sp.Rational(7, 2)), (r_sym, 1, sp.oo)) == sp.oo
 
     return {
-        "status": "PROVEN (alpha > 4 macroscopic free-hopping stability) / PROVEN NO-GO (3 < alpha < 4)",
+        "status": "PROVEN (alpha > 4 macroscopic free-hopping stability; alpha = 4 marginal) / PROVEN NO-GO (3 < alpha < 4)",
         "benchmark_reference": "Li & Lemm, arXiv:2611.27650 (Nov 2026) + Tau Core Paper 33",
         "d4_24cell_lorentz_split": {
             "future_null": n_fut_null,
@@ -610,8 +614,9 @@ def run_pillar2_d4_causality_audit() -> Dict:
         },
         "tau_core_bridge": (
             "Non-alternating long-range r^{-alpha} free-hopping couplings on the Paper 33 D4 "
-            "(24-cell) spatial slice (D=3) preserve a linear macroscopic light cone d_cone(t) ~ t "
-            "iff alpha > 4; 3 < alpha < 4 yields super-ballistic leakage d_cone(t) ~ t^{1/(alpha-3)}. "
+            "(24-cell) spatial slice (D=3) have convergent first moment and strict linear macroscopic "
+            "light cone d_cone(t) ~ t for all alpha > 4 (with alpha = 4 marginal), whereas 3 < alpha < 4 "
+            "yields divergent group velocity and super-ballistic leakage d_cone(t) ~ t^{1/(alpha-3)}. "
             "(General interacting microscopic Lieb-Robinson linearity in D=3 is stricter: alpha > 2D+1 = 7.)"
         ),
     }
